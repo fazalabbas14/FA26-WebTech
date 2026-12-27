@@ -1,0 +1,81 @@
+<main class="main">
+  <h6>FOUR STYLES, ONE FAVORITE</h6>
+  <h2>iPhone 18 Series</h2>
+  <a href="./products">
+    <button class="shop-btn" >SHOP NOW</button>
+  </a>
+</main>
+
+<section class="quote">
+  <blockquote>“A passion for Good Design & Quality Products"</blockquote>
+  <div class="right-text">
+    <p>
+      Tech Accessories Reimagined Designed in Paris Delivering Worldwide
+    </p>
+    <div class="b-cop">
+      <img src="../assets/imgi_110_B-Corp-Logo-Black-RGB_2026.png" />
+    </div>
+  </div>
+</section>
+
+<section class="product-section" id="featured-products">
+  <!-- Dynamically Adding Products -->
+  <div class="products">
+
+    <% if (products.length > 0) { %>
+
+        <% products.forEach(function(product) { %>
+
+            <%- include("../partials/product-card", {
+                product: product
+            }) %>
+
+        <% }); %>
+
+    <% } else { %>
+
+        <p class="no-products">
+            No products available.
+        </p>
+
+    <% } %>
+
+  </div>
+
+</section>
+
+<section class="empty"></section>
+
+<section class="product_categories">
+  <div class="catg_left">
+    <h2>Product Categories</h2>
+    <p>Charge / Carry / Protect</p>
+    <p class="p_catg_desc">
+      We believe in ‘Less but Better’. Better design, better quality. Meticulously considering every detail, even
+      those you might never see, for an Elevated Experience.
+    </p>
+    <p class="p_catg_desc">
+      Our commitment to using the best materials, plant-based and recycled whenever possible, ensures that our
+      products not only meet the highest quality standards but also have a Reduced Environmental Impact.
+    </p>
+    <button type="button">See All Products</button>
+  </div>
+
+  <div class="catg_right">
+    <div class="catg_img"><img src="../assets/iPhone Case and Accessories.png" alt=""></div>
+    <div class="catg_img"><img src="../assets/All_Cables.jpg" alt=""></div>
+    <div class="catg_img"><img src="../assets/pop_phones.jpg" alt=""></div>
+    <div class="catg_img"><img src="../assets/desk_essential.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="nl-text">
+    <h2>Join Our Community</h2>
+    <p>Subscribe to receive first time brand update.</p>
+    <div class="email-bar">
+      <input type="email" name="email" id="" placeholder="Your e-mail">
+      <button type="submit">Subscribe</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+
+    <article class="product" data-category="<%= product.category %>">
+    
+        <!-- Product Image -->
+        <div class="p-img">
+            <a href="./products/<%= product.slug %>">
+                <img src="<%= product.image %>" alt="<%= product.imageAlt %>", loading="lazy" />
+            </a>
+        </div>
+
+        <!-- Product Information -->
+      <div class="p-info">
+        <h4><%= product.name%></h4>
+        <p class="price" data-price="<%= product.price %>">Rs. <%= Number(product.price)%></p>
+      </div>
+
+      <% if(product.price > 2700){ %>
+        <span class="premium-label">
+                Premium
+        </span>
+      <% } %>
+      
+      <% if (product.stock === 0) { %>        
+        <span class="stock-message out-of-stock">
+            Out of Stock
+        </span>
+      <% } else if (product.stock <= 5) { %>
+        <span class="stock-message low-stock">
+            Only <%= product.stock %> left
+        </span>
+      <% } %>
+
+      <button type="button" class="cart" data-product="<%= product.slug %>">Add To Cart</button>
+
+    </article>

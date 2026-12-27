@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'Tech Accessories Reimagined | Native Union' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+    
+  <header class="header">
+    <nav>
+      <i class="fa-solid fa-bars bar"></i>
+      <ul class="nav-list">
+        <li class="pop_phone_nav"><a href="./homepage">HOME PAGE</a></li>
+        <li class="products_nav"><a href="./products">PRODUCTS</a></li>
+        <li class="about_nav"><a href="/">ABOUT</a></li>
+      </ul>
+    </nav>
+
+    <div class="logo">
+      <h1>Native Union</h1>
+      <h6>PARIS</h6>
+    </div>
+
+    <div class="head-icons">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-regular fa-user"></i>
+      <i class="fa-solid fa-bag-shopping"></i>
+    </div>
+  </header>
+
+  <%- body %>
+
+  <footer class="footer">
+    <div class="footer_contact">
+      <div class="social_media">
+        <p>Follow Us On Social Media:</p>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-youtube"></i>
+        <i class="fa-brands fa-tiktok"></i>
+      </div>
+      <div class="query">
+        <label for="text">Send Us Any Suggestion: </label>
+        <textarea name="" id="" placeholder="Start writing here..."></textarea>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2026 Native Union - ALL RIGHTS RESERVED | Terms of Use | Terms of Sale | Privacy</p>
+    </div>
+  </footer>
+
+</body>
+<script src="/js/script.js" defer></script>
+</html>
