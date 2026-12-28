@@ -1,0 +1,144 @@
+<main class="cart-page">
+
+    <div class="cart-container">
+
+        <h1>Shopping Cart</h1>
+
+
+        <% if (message) { %>
+
+            <p class="cart-message">
+                <%= message %>
+            </p>
+
+            <% } %>
+
+
+                <% if (items.length===0) { %>
+
+                    <div class="empty-cart">
+
+                        <h2>Your cart is empty</h2>
+
+                        <p>Explore our collection and find something you love.</p>
+
+                        <a href="/products">
+                            Continue Shopping
+                        </a>
+
+                    </div>
+
+                    <% } else { %>
+
+
+                        <div class="cart-items">
+
+                            <% items.forEach(function(item) { %>
+
+                                <div class="cart-item">
+
+                                    <img src="<%= item.product.image %>" alt="<%= item.product.imageAlt %>">
+
+
+                                    <div class="cart-item-info">
+
+                                        <h3>
+                                            <%= item.product.name %>
+                                        </h3>
+
+                                        <p>
+                                            Rs. <%= item.product.price.toLocaleString("en-US") %>
+                                        </p>
+
+
+                                        <form action="/cart/update/<%= item.product._id %>" method="POST">
+
+                                            <label>
+                                                Quantity
+                                            </label>
+
+                                            <input type="number" name="quantity" min="1"
+                                                max="<%= Math.max(1, item.product.stock) %>"
+                                                value="<%= item.quantity %>" required
+                                            >
+
+                                            <button type="submit">
+                                                Update
+                                            </button>
+
+                                        </form>
+
+
+                                        <form action="/cart/remove/<%= item.product._id %>" method="POST">
+
+                                            <button type="submit" class="remove-cart-item">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+
+                                        <% if (item.quantity> item.product.stock) { %>
+
+                                            <p class="cart-error">
+                                                Please update this quantity. Stock availability has changed.
+                                            </p>
+
+                                            <% } %>
+
+                                    </div>
+
+
+                                    <div class="cart-line-total">
+
+                                        Rs. <%= item.lineTotal.toLocaleString("en-US") %>
+
+                                    </div>
+
+                                </div>
+
+                                <% }); %>
+
+                        </div>
+
+
+                        <div class="cart-summary">
+
+                            <h2>Order Summary</h2>
+
+                            <p>
+                                Total Items: <%= itemCount %>
+                            </p>
+
+                            <h3>
+                                Subtotal: Rs.
+                                <%= subtotal.toLocaleString("en-US") %>
+                            </h3>
+
+
+                            <% if (canCheckout) { %>
+
+                                <a href="/checkout" class="checkout-button">
+                                    Proceed to Checkout
+                                </a>
+
+                                <% } else { %>
+
+                                    <p class="cart-error">
+                                        Please correct unavailable product quantities before checkout.
+                                    </p>
+
+                                    <% } %>
+
+                                        <a href="/products">
+                                            Continue Shopping
+                                        </a>
+
+                        </div>
+
+
+                        <% } %>
+
+    </div>
+
+</main>

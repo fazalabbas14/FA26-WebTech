@@ -1,0 +1,46 @@
+<main class="account-page">
+
+    <h1>My Orders</h1>
+
+
+    <% if (orders.length === 0) { %>
+
+        <p>You haven't placed any orders yet.</p>
+
+        <a href="/products">Start Shopping</a>
+
+    <% } else { %>
+
+        <% orders.forEach(function(order) { %>
+
+            <div class="order-card">
+
+                <h3>
+                    Order #<%= order._id %>
+                </h3>
+
+                <p>
+                    Date:
+                    <%= new Date(order.createdAt).toLocaleDateString() %>
+                </p>
+
+                <p>
+                    Amount:
+                    Rs. <%= order.totalAmount.toLocaleString("en-US") %>
+                </p>
+
+                <p>
+                    Status: <%= order.orderStatus %>
+                </p>
+
+                <a href="/orders/<%= order._id %>">
+                    View Order
+                </a>
+
+            </div>
+
+        <% }); %>
+
+    <% } %>
+
+</main>

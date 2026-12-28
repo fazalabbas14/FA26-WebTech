@@ -90,9 +90,19 @@ app.use(session({
 app.use((req, res, next) => {
 
     res.locals.currentUser = req.session.user || null;
+    
+    const cart = req.session.cart || {};
+
+    res.locals.cartCount = Object.values(cart).reduce(
+
+        (total, quantity) => total + Number(quantity),
+
+        0
+
+    );
 
     next();
-
+    
 });
 
 // ================= REGISTER ROUTES =================

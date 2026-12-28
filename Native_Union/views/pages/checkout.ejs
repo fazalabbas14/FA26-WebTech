@@ -1,0 +1,120 @@
+<main class="checkout-page">
+
+    <div class="checkout-container">
+
+        <h1>Checkout</h1>
+
+
+        <% if (error) { %>
+
+            <p class="cart-error"><%= error %></p>
+
+        <% } %>
+
+
+        <form action="/checkout" method="POST">
+
+
+            <h2>Delivery Information</h2>
+
+
+            <label for="fullName">Full Name</label>
+
+            <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                value="<%= user.name %>"
+                maxlength="100"
+                required
+            >
+
+
+            <label for="phone">Phone Number</label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                maxlength="30"
+                required
+            >
+
+
+            <label for="address">Delivery Address</label>
+
+            <textarea
+                id="address"
+                name="address"
+                maxlength="300"
+                required
+            ></textarea>
+
+
+            <label for="city">City</label>
+
+            <input
+                type="text"
+                id="city"
+                name="city"
+                maxlength="100"
+                required
+            >
+
+
+            <label for="postalCode">Postal Code</label>
+
+            <input
+                type="text"
+                id="postalCode"
+                name="postalCode"
+                maxlength="20"
+            >
+
+
+            <h2>Order Summary</h2>
+
+
+            <% items.forEach(function(item) { %>
+
+                <p>
+                    <%= item.product.name %>
+                    × <%= item.quantity %>
+                    = Rs. <%= item.lineTotal.toLocaleString("en-US") %>
+                </p>
+
+            <% }); %>
+
+
+            <hr>
+
+
+            <p>
+                Subtotal: Rs. <%= subtotal.toLocaleString("en-US") %>
+            </p>
+
+
+            <p>
+                Shipping: Rs. <%= shippingFee.toLocaleString("en-US") %>
+            </p>
+
+
+            <h3>
+                Total: Rs. <%= totalAmount.toLocaleString("en-US") %>
+            </h3>
+
+
+            <h3>Payment Method</h3>
+
+            <p>Cash on Delivery (COD)</p>
+
+
+            <button type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</main>

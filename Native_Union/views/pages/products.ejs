@@ -6,10 +6,7 @@
 
         <div class="detail-image">
 
-            <img
-                src="<%= product.image %>"
-                alt="<%= product.imageAlt %>"
-            >
+            <img src="<%= product.image %>" alt="<%= product.imageAlt %>">
 
         </div>
 
@@ -23,11 +20,8 @@
             <h1>
                 <%= product.name %>
             </h1>
-            
-            <p
-                class="detail-price"
-                data-price="<%= product.price %>"
-            >
+
+            <p class="detail-price" data-price="<%= product.price %>">
 
                 Rs. <%= Number(product.price).toLocaleString("en-US") %>
 
@@ -43,124 +37,115 @@
 
             <!-- Stock Condition -->
 
-            <% if (product.stock === 0) { %>
+            <% if (product.stock===0) { %>
 
                 <p class="stock-message out-of-stock">
                     Currently Out of Stock
                 </p>
 
-            <% } else if (product.stock <= 5) { %>
+                <% } else if (product.stock <=5) { %>
 
-                <p class="stock-message low-stock">
-                    Only <%= product.stock %> left
-                </p>
+                    <p class="stock-message low-stock">
+                        Only <%= product.stock %> left
+                    </p>
 
-            <% } else { %>
+                    <% } else { %>
 
-                <p class="stock-message">
-                    In Stock
-                </p>
+                        <p class="stock-message">
+                            In Stock
+                        </p>
 
-            <% } %>
-
-
-            <!-- Quantity -->
-
-            <div class="quantity-wrapper">
-
-                <label for="quantity">
-                    Quantity
-                </label>
-
-                <input
-                    type="number"
-                    id="quantity"
-                    name="quantity"
-                    value="1"
-                    min="1"
-                    max="<%= product.stock %>"
-                    <%= product.stock === 0 ? "disabled" : "" %>
-                >
-
-            </div>
+                        <% } %>
 
 
-            <!-- Add to Cart -->
+                            <!-- Quantity -->
 
-            <button
-                type="button"
-                class="detail-cart"
-                <%= product.stock === 0 ? "disabled" : "" %>
-            >
+                            <form action="/cart/add/<%= product._id %>" method="POST" class="detail-cart-form">
 
-                Add to Cart
+                                <div class="quantity-wrapper">
 
-            </button>
+                                    <label for="quantity">
+                                        Quantity
+                                    </label>
+
+                                    <input type="number" id="quantity" name="quantity" value="1" min="1"
+                                        max="<%= product.stock %>" required <%=product.stock <=0 ? "disabled" : "" %>
+                                    >
+
+                                </div>
+
+
+                                <button type="submit" class="detail-cart" <%=product.stock <=0 ? "disabled" : "" %>
+                                    >
+
+                                    Add to Cart
+
+                                </button>
+
+                            </form>
+
+
+                            <!-- Product Description -->
+
+                            <% if (product.description && product.description.length> 0) { %>
+
+                                <section class="detail-description">
+
+                                    <h2>Product Description</h2>
+
+
+                                    <% product.description.forEach(function(paragraph) { %>
+
+                                        <p>
+                                            <%= paragraph %>
+                                        </p>
+
+                                        <% }); %>
+
+
+                                            <% if (product.designMaterials) { %>
+
+                                                <h3>Design and Materials</h3>
+
+                                                <p>
+                                                    <%= product.designMaterials %>
+                                                </p>
+
+                                                <% } %>
+
+
+                                                    <% if (product.features && product.features.length> 0) { %>
+
+                                                        <h3>Product Features</h3>
+
+                                                        <ul>
+
+                                                            <% product.features.forEach(function(feature) { %>
+
+                                                                <li>
+                                                                    <%= feature %>
+                                                                </li>
+
+                                                                <% }); %>
+
+                                                        </ul>
+
+                                                        <% } %>
+
+
+                                                            <% if (product.closingDescription) { %>
+
+                                                                <p>
+                                                                    <%= product.closingDescription %>
+                                                                </p>
+
+                                                                <% } %>
+
+
+                                </section>
+
+                                <% } %>
 
         </div>
-
-
-        <!-- Product Description -->
-
-        <% if (product.description && product.description.length > 0) { %>
-
-            <section class="detail-description">
-
-                <h2>Product Description</h2>
-
-
-                <% product.description.forEach(function(paragraph) { %>
-
-                    <p>
-                        <%= paragraph %>
-                    </p>
-
-                <% }); %>
-
-
-                <% if (product.designMaterials) { %>
-
-                    <h3>Design and Materials</h3>
-
-                    <p>
-                        <%= product.designMaterials %>
-                    </p>
-
-                <% } %>
-
-
-                <% if (product.features && product.features.length > 0) { %>
-
-                    <h3>Product Features</h3>
-
-                    <ul>
-
-                        <% product.features.forEach(function(feature) { %>
-
-                            <li>
-                                <%= feature %>
-                            </li>
-
-                        <% }); %>
-
-                    </ul>
-
-                <% } %>
-
-
-                <% if (product.closingDescription) { %>
-
-                    <p>
-                        <%= product.closingDescription %>
-                    </p>
-
-                <% } %>
-
-
-            </section>
-
-        <% } %>
-
-    </div>
 
 </main>

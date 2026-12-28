@@ -1,0 +1,66 @@
+<main class="account-page">
+
+    <h1>Order Confirmation</h1>
+
+    <h2>
+        Order #<%= order._id %>
+    </h2>
+
+    <p>
+        Status: <%= order.orderStatus %>
+    </p>
+
+
+    <h2>Purchased Products</h2>
+
+    <% order.items.forEach(function(item) { %>
+
+        <div class="order-item">
+
+            <img
+                src="<%= item.image %>"
+                alt="<%= item.name %>"
+                width="100"
+            >
+
+            <h3><%= item.name %></h3>
+
+            <p>Quantity: <%= item.quantity %></p>
+
+            <p>Price: Rs. <%= item.price.toLocaleString("en-US") %></p>
+
+            <p>Subtotal: Rs. <%= item.lineTotal.toLocaleString("en-US") %></p>
+
+        </div>
+
+    <% }); %>
+
+
+    <hr>
+
+
+    <h3>
+        Total: Rs. <%= order.totalAmount.toLocaleString("en-US") %>
+    </h3>
+
+    <p>Payment: Cash on Delivery</p>
+
+    <p>Payment Status: <%= order.paymentStatus %></p>
+
+
+    <h2>Delivery Address</h2>
+
+    <p><%= order.shippingAddress.fullName %></p>
+
+    <p><%= order.shippingAddress.phone %></p>
+
+    <p><%= order.shippingAddress.address %></p>
+
+    <p><%= order.shippingAddress.city %></p>
+
+
+    <a href="/orders">My Orders</a>
+
+    <a href="/products">Continue Shopping</a>
+
+</main>
