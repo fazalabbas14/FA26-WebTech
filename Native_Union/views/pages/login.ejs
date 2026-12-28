@@ -1,0 +1,60 @@
+<main class="auth-page">
+
+    <div class="auth-container">
+
+        <h1>Welcome Back</h1>
+
+        <p>Login to your Native Union account.</p>
+
+
+        <% if (error) { %>
+
+            <div class="auth-error">
+                <%= error %>
+            </div>
+
+        <% } %>
+
+
+        <form action="/login" method="POST">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                autocomplete="username"
+            >
+
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                name="password"
+                id="password"
+                required
+                autocomplete="current-password"
+            >
+
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+            Don't have an account?
+
+            <a href="/register">Register</a>
+
+        </p>
+
+    </div>
+
+</main>

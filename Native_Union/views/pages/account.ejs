@@ -1,0 +1,45 @@
+<main class="auth-page">
+
+    <div class="auth-container">
+
+        <h1>My Account</h1>
+
+        <p>Welcome, <%= user.name %>!</p>
+
+
+        <div class="account-details">
+
+            <p>
+                <strong>Name:</strong>
+                <%= user.name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= user.email %>
+            </p>
+
+            <p>
+                <strong>Account Type:</strong>
+                <%= user.role %>
+            </p>
+
+        </div>
+
+
+        <a href="/products">
+            Continue Shopping
+        </a>
+
+
+        <form action="/logout" method="POST">
+
+            <button type="submit">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</main>

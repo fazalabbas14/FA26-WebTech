@@ -1,9 +1,14 @@
 // Load environment variables first
 require("dotenv").config();
 
+
 // ================= IMPORT MODULES =================
 let express = require('express');
 let expressLayouts = require('express-ejs-layouts');
+
+const session = require("express-session");
+
+const { MongoStore } = require('connect-mongo')
 
 // Import database connection
 const connectDB = require("./config/db");
@@ -38,6 +43,57 @@ app.use(express.urlencoded({ extended: true }));
 
 // Parse JSON request bodies
 app.use(express.json());
+
+// Production proxy configuration
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
+
+// Session configuration
+app.use(session({
+
+    name: "nativeunion.sid",
+
+    secret: process.env.SESSION_SECRET,
+
+    resave: false,
+
+    saveUninitialized: false,
+
+    store: MongoStore.create({
+
+        mongoUrl: process.env.MONGODB_URI,
+
+        collectionName: "sessions",
+
+        ttl: 14 * 24 * 60 * 60
+
+    }),
+
+    cookie: {
+
+        httpOnly: true,
+
+        secure: process.env.NODE_ENV === "production",
+
+        sameSite: "lax",
+
+        maxAge: 7 * 24 * 60 * 60 * 1000
+
+    }
+
+}));
+
+
+// Make logged-in user available in every EJS page
+app.use((req, res, next) => {
+
+    res.locals.currentUser = req.session.user || null;
+
+    next();
+
+});
 
 // ================= REGISTER ROUTES =================
 app.use('/', routes);

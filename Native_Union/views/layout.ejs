@@ -30,7 +30,14 @@
 
     <div class="head-icons">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <i class="fa-regular fa-user"></i>
+    
+      <a
+        href="<%= currentUser ? '/account' : '/login' %>"
+        aria-label="My Account"
+      >
+        <i class="fa-regular fa-user"></i>
+      </a>
+      
       <i class="fa-solid fa-bag-shopping"></i>
     </div>
   </header>

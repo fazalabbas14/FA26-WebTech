@@ -1,0 +1,75 @@
+<main class="auth-page">
+
+    <div class="auth-container">
+
+        <h1>Create Your Account</h1>
+
+        <p>Join Native Union for a better shopping experience.</p>
+
+
+        <% if (error) { %>
+
+            <div class="auth-error">
+                <%= error %>
+            </div>
+
+        <% } %>
+
+
+        <form action="/register" method="POST">
+
+            <label for="name">Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                id="name"
+                value="<%= formData.name || '' %>"
+                required
+                maxlength="80"
+                autocomplete="name"
+            >
+
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                id="email"
+                value="<%= formData.email || '' %>"
+                required
+                autocomplete="email"
+            >
+
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                name="password"
+                id="password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch">
+
+            Already have an account?
+
+            <a href="/login">Login</a>
+
+        </p>
+
+    </div>
+
+</main>
