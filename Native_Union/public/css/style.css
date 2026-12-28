@@ -709,6 +709,109 @@ body{
 
 }
 
+/* ================= CATALOGUE FILTERS ================= */
+
+.catalog-form {
+    margin-top: 25px;
+}
+
+.catalog-category-title {
+    margin-top: 12px;
+    color: #666;
+}
+
+.catalog-result-count {
+    text-align: left;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Sorting dropdown */
+
+#sort-price {
+    padding: 13px 18px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 30px;
+    background-color: white;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* Apply filter button */
+
+.catalog-apply {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+}
+
+.catalog-apply:hover {
+    background-color: var(--accent-color);
+}
+
+/* Clear filter link */
+
+.catalog-clear {
+    color: var(--secondary-color);
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+/* Pagination */
+
+.catalog-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.catalog-pagination a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    padding: 10px 18px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+}
+
+.catalog-pagination a:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.catalog-pagination span {
+    font-size: 14px;
+}
+
+/* Responsive catalogue tools */
+
+@media (max-width: 600px) {
+
+    .product-tools {
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    #sort-price,
+    .catalog-apply {
+        flex: 1;
+    }
+
+    .catalog-pagination {
+        gap: 12px;
+    }
+
+}
+
 @media (max-width:640px){
     .header{
         padding: 20px 20px;

@@ -5,99 +5,153 @@
         <h3>All Products</h3>
 
 
-        <!-- Category Filter -->
+        <!-- Selected Category Heading -->
 
-        <fieldset class="category-filter">
+        <% if (categoryName) { %>
 
-            <div class="filter-options">
+            <p class="catalog-category-title">
+                Category: <%= categoryName %>
+            </p>
 
-                <input
-                    type="radio"
-                    name="product-category"
-                    id="filter-all"
-                    checked
-                >
-
-                <label for="filter-all">All</label>
+        <% } %>
 
 
-                <input
-                    type="radio"
-                    name="product-category"
-                    id="filter-desk"
-                >
+        <!-- ================= FILTER FORM ================= -->
 
-                <label for="filter-desk">Desk Essentials</label>
+        <form action="/products" method="GET" class="catalog-form">
 
 
-                <input
-                    type="radio"
-                    name="product-category"
-                    id="filter-mobile"
-                >
+            <!-- Category Filtering -->
 
-                <label for="filter-mobile">Mobile Accessories</label>
+            <fieldset class="category-filter">
+
+                <legend>Categories</legend>
+
+                <div class="filter-options">
 
 
-                <input
-                    type="radio"
-                    name="product-category"
-                    id="filter-carry"
-                >
+                    <input
+                        type="radio"
+                        name="category"
+                        id="filter-all"
+                        value=""
+                        <%= !filters.category ? "checked" : "" %>
+                    >
 
-                <label for="filter-carry">Everyday Carry</label>
+                    <label for="filter-all">
+                        All
+                    </label>
+
+
+                    <% categories.forEach(function(category) { %>
+
+                        <input
+                            type="radio"
+                            name="category"
+                            id="filter-<%= category.slug %>"
+                            value="<%= category.slug %>"
+                            <%= filters.category === category.slug ? "checked" : "" %>
+                        >
+
+                        <label for="filter-<%= category.slug %>">
+                            <%= category.name %>
+                        </label>
+
+                    <% }); %>
+
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Search and Sort -->
+
+            <div class="product-tools">
+
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        name="q"
+                        id="product-search"
+                        placeholder="Search products..."
+                        value="<%= filters.q %>"
+                        aria-label="Search products"
+                    >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+
+                <select name="sort" id="sort-price">
+
+                    <option
+                        value="newest"
+                        <%= filters.sort === "newest" ? "selected" : "" %>
+                    >
+                        Newest
+                    </option>
+
+
+                    <option
+                        value="price-asc"
+                        <%= filters.sort === "price-asc" ? "selected" : "" %>
+                    >
+                        Price: Low to High
+                    </option>
+
+
+                    <option
+                        value="price-desc"
+                        <%= filters.sort === "price-desc" ? "selected" : "" %>
+                    >
+                        Price: High to Low
+                    </option>
+
+
+                    <option
+                        value="name-asc"
+                        <%= filters.sort === "name-asc" ? "selected" : "" %>
+                    >
+                        Name: A to Z
+                    </option>
+
+                </select>
+
+
+                <button type="submit" class="catalog-apply">
+                    Apply Filters
+                </button>
+
+
+                <a href="/products" class="catalog-clear">
+                    Clear Filters
+                </a>
+
 
             </div>
 
-        </fieldset>
+        </form>
 
 
-        <!-- Search and Sort -->
+        <!-- ================= RESULT COUNT ================= -->
 
-        <div class="product-tools">
+        <p class="catalog-result-count">
 
-            <div class="search-box">
-
-                <input
-                    type="search"
-                    id="product-search"
-                    placeholder="Search products..."
-                    aria-label="Search products by name"
-                >
-
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-            </div>
-
-
-            <button type="button" id="sort-price">
-
-                Sort by price
-
-            </button>
-
-        </div>
-
-
-        <!-- No Results -->
-
-        <p
-            id="no-products"
-            class="no-products"
-            role="status"
-            hidden
-        >
-
-            No products found
+            Showing <%= products.length %> of
+            <%= pagination.totalProducts %> products
 
         </p>
 
 
-        <!-- Dynamic Products -->
+        <!-- ================= PRODUCTS ================= -->
 
-        <div class="products">
+        <% if (products.length > 0) { %>
 
-            <% if (products.length > 0) { %>
+            <div class="products">
 
                 <% products.forEach(function(product) { %>
 
@@ -107,15 +161,58 @@
 
                 <% }); %>
 
-            <% } else { %>
+            </div>
 
-                <p class="no-products">
-                    No products available.
-                </p>
+        <% } else { %>
 
-            <% } %>
+            <p class="no-products" role="status">
+                No products found. Try changing your search or filters.
+            </p>
 
-        </div>
+        <% } %>
+
+
+        <!-- ================= PAGINATION ================= -->
+
+        <% if (pagination.totalPages > 1) { %>
+
+            <div class="catalog-pagination">
+
+
+                <% if (pagination.page > 1) { %>
+
+                    <a href="<%= basePath %>?q=<%= encodeURIComponent(filters.q) %>&category=<%= encodeURIComponent(filters.category) %>&sort=<%= encodeURIComponent(filters.sort) %>&page=<%= pagination.page - 1 %>">
+
+                        Previous
+
+                    </a>
+
+                <% } %>
+
+
+                <span>
+
+                    Page <%= pagination.page %>
+                    of <%= pagination.totalPages %>
+
+                </span>
+
+
+                <% if (pagination.page < pagination.totalPages) { %>
+
+                    <a href="<%= basePath %>?q=<%= encodeURIComponent(filters.q) %>&category=<%= encodeURIComponent(filters.category) %>&sort=<%= encodeURIComponent(filters.sort) %>&page=<%= pagination.page + 1 %>">
+
+                        Next
+
+                    </a>
+
+                <% } %>
+
+
+            </div>
+
+        <% } %>
+
 
     </section>
 

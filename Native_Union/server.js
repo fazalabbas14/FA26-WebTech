@@ -1,6 +1,12 @@
+// Load environment variables first
+require("dotenv").config();
+
 // ================= IMPORT MODULES =================
 let express = require('express');
 let expressLayouts = require('express-ejs-layouts');
+
+// Import database connection
+const connectDB = require("./config/db");
 
 // Custom middleware
 const requestLogger = require('./middleware/requestLogger');
@@ -10,6 +16,8 @@ const routes = require('./routes');
 
 // ================= INITIALIZE EXPRESS =================
 let app = express();
+
+const PORT = process.env.PORT || 5000;
 
 // ================= EJS CONFIGURATION =================
 app.set('view engine','ejs');
@@ -42,7 +50,31 @@ app.use((req,res)=>{
 });
 
 
-// ================= START SERVER =================
-app.listen(5000,()=>{
-    console.log('Server is running at http://localhost:5000');
-});
+
+
+// Start server only after database connects
+const startServer = async () => {
+
+    try {
+
+        await connectDB();
+
+        app.listen(PORT, () => {
+
+            console.log(
+                `Server running at http://localhost:${PORT}`
+            );
+
+        });
+
+    } catch (error) {
+
+        console.error("Server startup failed:", error);
+
+        process.exit(1);
+
+    }
+
+};
+
+startServer();

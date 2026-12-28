@@ -1,12 +1,19 @@
-const express = require('express');
+const express = require("express");
+
 const router = express.Router();
+const pageRoutes = require("./pageRoutes");
+const productRoutes = require("./productRoutes");
+const categoryRoutes = require("./categoryRoutes");
 
-const pageRoutes = require('./pageRoutes');
-const productRoutes = require('./productRoutes')
 
-// Register routers
-router.use('/', pageRoutes);
-router.use('/homepage', pageRoutes);
-router.use('/products', productRoutes);
+// Category routes
+router.use("/categories", categoryRoutes);
+
+// Product routes
+router.use("/products", productRoutes);
+
+// Homepage
+router.use("/", pageRoutes);
+router.use("/homepage", pageRoutes);
 
 module.exports = router;

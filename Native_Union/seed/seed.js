@@ -111,8 +111,9 @@ async function seedDatabase() {
 
                         category: categoryId,
 
-                        isActive: true
+                        isActive: true,
 
+                        isFeatured: productFields.isFeatured ?? true
                     }
                 },
 

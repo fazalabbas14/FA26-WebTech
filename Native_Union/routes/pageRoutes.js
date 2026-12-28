@@ -1,13 +1,9 @@
-const express = require('express');
-const router = express.Router();
-const products = require('../data/sampleProduct');
+const express = require("express");
 
-// Homepage
-router.get('/',(req,res)=>{
-    res.render(('../views/pages/homepage'),{
-        pageTitle: "Tech Accessories Reimagined | Native Union",
-        products : products
-    });
-});
+const router = express.Router();
+
+const pageController = require("../controllers/pageController");
+
+router.get("/", pageController.getHomePage);
 
 module.exports = router;
