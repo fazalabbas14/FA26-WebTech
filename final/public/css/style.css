@@ -66,7 +66,7 @@ body{
 .main{
     width: 100%;
     height: 100vh;
-    background: url(../public/imgi_109_P10_HomeBanner_d5776270-f7bc-4322-819c-13b782be475e.jpg);
+    background: url(../images/imgi_109_P10_HomeBanner_d5776270-f7bc-4322-819c-13b782be475e.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     text-align: center;
@@ -263,7 +263,7 @@ body{
 .newsletter{
     width: 100%;
     height: 100vh;
-    background: url(../public/newsettler_bg.webp);
+    background: url(../images/newsettler_bg.webp);
     background-size: cover;
     background-repeat: no-repeat;
     text-align: center;
