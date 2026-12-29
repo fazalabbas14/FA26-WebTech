@@ -59,10 +59,6 @@ exports.getCheckout = async (req, res, next) => {
 // ================= PLACE ORDER =================
 
 exports.placeOrder = async (req, res, next) => {
-
-    const dbSession = await mongoose.startSession();
-
-
     try {
 
         const cart = await getCartDetails(req);
@@ -132,119 +128,52 @@ exports.placeOrder = async (req, res, next) => {
 
         let createdOrderId;
 
+        const orderItems = [];
+        let subtotal = 0;
 
-        // Atomic transaction: stock and order succeed together
-        await dbSession.withTransaction(async () => {
-
-            const orderItems = [];
-
-            let subtotal = 0;
-
-
-            for (const item of cart.items) {
-
-                const quantity = item.quantity;
-
-
-                // Verify and reduce stock atomically
-                const updatedProduct = await Product.findOneAndUpdate(
-
-                    {
-
-                        _id: item.product._id,
-
-                        isActive: true,
-
-                        stock: { $gte: quantity }
-
-                    },
-
-                    {
-
-                        $inc: { stock: -quantity }
-
-                    },
-
-                    {
-
-                        new: true,
-
-                        session: dbSession
-
-                    }
-
-                );
-
-
-                if (!updatedProduct) {
-
-                    throw new Error(
-                        `Insufficient stock for ${item.product.name}. Please update your cart.`
-                    );
-
-                }
-
-
-                // Use fresh database price
-                const lineTotal = updatedProduct.price * quantity;
-
-                subtotal += lineTotal;
-
-
-                orderItems.push({
-
-                    product: updatedProduct._id,
-
-                    name: updatedProduct.name,
-
-                    image: updatedProduct.image,
-
-                    price: updatedProduct.price,
-
-                    quantity,
-
-                    lineTotal
-
-                });
-
-            }
-
-
-            const totalAmount = subtotal + SHIPPING_FEE;
-
-
-            const createdOrders = await Order.create(
-
-                [{
-
-                    user: req.session.user.id,
-
-                    items: orderItems,
-
-                    shippingAddress,
-
-                    subtotal,
-
-                    shippingFee: SHIPPING_FEE,
-
-                    totalAmount,
-
-                    paymentMethod: "COD",
-
-                    paymentStatus: "Pending",
-
-                    orderStatus: "Processing"
-
-                }],
-
-                { session: dbSession }
-
+        for (const item of cart.items) {
+            const updatedProduct = await Product.findOneAndUpdate(
+                {
+                    _id: item.product._id,
+                    isActive: true,
+                    stock: { $gte: item.quantity }
+                },
+                { $inc: { stock: -item.quantity } },
+                { new: true }
             );
 
+            if (!updatedProduct) {
+                throw new Error(
+                    `Insufficient stock for ${item.product.name}. Please update your cart.`
+                );
+            }
 
-            createdOrderId = createdOrders[0]._id;
+            const lineTotal = updatedProduct.price * item.quantity;
+            subtotal += lineTotal;
 
-        });
+            orderItems.push({
+                product: updatedProduct._id,
+                name: updatedProduct.name,
+                image: updatedProduct.image,
+                price: updatedProduct.price,
+                quantity: item.quantity,
+                lineTotal
+            });
+        }
+
+        const createdOrders = await Order.create([{
+            user: req.session.user.id,
+            items: orderItems,
+            shippingAddress,
+            subtotal,
+            shippingFee: SHIPPING_FEE,
+            totalAmount: subtotal + SHIPPING_FEE,
+            paymentMethod: "COD",
+            paymentStatus: "Pending",
+            orderStatus: "Processing"
+        }]);
+
+        createdOrderId = createdOrders[0]._id;
 
 
         // Clear cart after successful transaction
@@ -270,12 +199,7 @@ exports.placeOrder = async (req, res, next) => {
         next(error);
 
 
-    } finally {
-
-        await dbSession.endSession();
-
-    }
-
+    } 
 };
 
 

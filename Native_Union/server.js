@@ -115,6 +115,31 @@ app.use((req,res)=>{
     });
 });
 
+app.use((err, req, res, next) => {
+
+    console.error(err.message);
+
+    if (
+        err.code === "LIMIT_FILE_SIZE" ||
+        err.message === "Only JPG, PNG and WEBP images are allowed."
+    ) {
+
+        return res.status(400).send(err.message);
+
+    }
+
+    const status = err.status || 500;
+
+    res.status(status).send(
+
+        app.get("env") === "development"
+            ? err.message
+            : "Something went wrong."
+
+    );
+
+});
+
 
 
 

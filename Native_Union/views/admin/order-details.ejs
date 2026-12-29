@@ -1,0 +1,92 @@
+<h1>Order Management</h1>
+
+<h3>Order ID: <%= order._id %></h3>
+
+<div class="stat-card">
+
+    <h3>Customer</h3>
+
+    <p><%= order.user ? order.user.name : "Unknown" %></p>
+
+    <p><%= order.user ? order.user.email : "" %></p>
+
+    <h3>Delivery Information</h3>
+
+    <p><%= order.shippingAddress.fullName %></p>
+
+    <p><%= order.shippingAddress.phone %></p>
+
+    <p><%= order.shippingAddress.address %></p>
+
+    <p><%= order.shippingAddress.city %></p>
+
+</div>
+
+<h2>Ordered Products</h2>
+
+<% order.items.forEach(function(item) { %>
+
+    <div class="admin-order-item">
+
+        <img
+            src="<%= item.image %>"
+            alt="<%= item.name %>"
+            width="80"
+        >
+
+        <div>
+
+            <h3><%= item.name %></h3>
+
+            <p>Quantity: <%= item.quantity %></p>
+
+            <p>Price: Rs. <%= item.price.toLocaleString("en-US") %></p>
+
+            <p>Subtotal: Rs. <%= item.lineTotal.toLocaleString("en-US") %></p>
+
+        </div>
+
+    </div>
+
+<% }); %>
+
+<h2>Order Total</h2>
+
+<p>Subtotal: Rs. <%= order.subtotal.toLocaleString("en-US") %></p>
+
+<p>Shipping: Rs. <%= order.shippingFee.toLocaleString("en-US") %></p>
+
+<h3>Total: Rs. <%= order.totalAmount.toLocaleString("en-US") %></h3>
+
+<h2>Update Order Status</h2>
+
+<form
+    action="/admin/orders/<%= order._id %>/status"
+    method="POST"
+    class="admin-form"
+>
+
+    <label>Order Status</label>
+
+    <select name="orderStatus">
+
+        <% ["Processing", "Shipped", "Delivered", "Cancelled"].forEach(function(status) { %>
+
+            <option
+                value="<%= status %>"
+                <%= order.orderStatus === status ? "selected" : "" %>
+            >
+
+                <%= status %>
+
+            </option>
+
+        <% }); %>
+
+    </select>
+
+    <button type="submit" class="admin-button">
+        Update Status
+    </button>
+
+</form>

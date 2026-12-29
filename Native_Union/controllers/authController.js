@@ -226,6 +226,14 @@ exports.register = async (req, res, next) => {
 
 exports.getLogin = (req, res) => {
 
+    if (req.session.user?.role === "admin") {
+        return res.redirect("/admin/dashboard");
+    }
+
+    if (req.session.user?.role === "customer") {
+        return res.redirect("/account");
+    }
+
     res.render("pages/login", {
 
         pageTitle: "Login | Native Union",
@@ -314,7 +322,7 @@ exports.login = async (req, res, next) => {
         await saveSession(req);
 
 
-        res.redirect("/account");
+        res.redirect(user.role === "admin" ? "/admin/dashboard" : "/account");
 
 
     } catch (error) {

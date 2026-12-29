@@ -1,0 +1,42 @@
+<h1>Manage Customers</h1>
+
+<div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Registration Date</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% customers.forEach(function(customer) { %>
+
+                <tr>
+
+                    <td><%= customer.name %></td>
+
+                    <td><%= customer.email %></td>
+
+                    <td><%= customer.phone || "Not Provided" %></td>
+
+                    <td>
+                        <%= new Date(customer.createdAt).toLocaleDateString() %>
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>

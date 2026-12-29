@@ -8,7 +8,10 @@ const categoryRoutes = require("./categoryRoutes");
 const authRoutes = require("./authRoutes");
 const cartRoutes = require("./cartRoutes");
 const orderRoutes = require("./orderRoutes");
+const adminRoutes = require("./adminRoutes");
 
+
+router.use("/admin", adminRoutes);
 
 router.use("/categories", categoryRoutes);
 

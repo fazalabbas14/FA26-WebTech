@@ -1,0 +1,61 @@
+<h1>Manage Orders</h1>
+
+<div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% orders.forEach(function(order) { %>
+
+                <tr>
+
+                    <td><%= order._id %></td>
+
+                    <td>
+                        <%= order.user ? order.user.name : "Unknown" %>
+                    </td>
+
+                    <td>
+                        <%= new Date(order.createdAt).toLocaleDateString() %>
+                    </td>
+
+                    <td>
+                        Rs. <%= order.totalAmount.toLocaleString("en-US") %>
+                    </td>
+
+                    <td><%= order.paymentStatus %></td>
+
+                    <td><%= order.orderStatus %></td>
+
+                    <td>
+
+                        <a href="/admin/orders/<%= order._id %>">
+                            Manage
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>

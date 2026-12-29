@@ -1,0 +1,39 @@
+<h1><%= category._id ? "Edit Category" : "Add Category" %></h1>
+
+<form
+    action="<%= category._id
+        ? '/admin/categories/' + category._id + '/update'
+        : '/admin/categories' %>"
+    method="POST"
+    class="admin-form"
+>
+
+    <label>Category Name</label>
+
+    <input
+        type="text"
+        name="name"
+        value="<%= category.name || '' %>"
+        required
+    >
+
+    <label>Category Slug</label>
+
+    <input
+        type="text"
+        name="slug"
+        value="<%= category.slug || '' %>"
+        placeholder="Optional"
+    >
+
+    <label>Description</label>
+
+    <textarea name="description"><%= category.description || '' %></textarea>
+
+    <button type="submit" class="admin-button">
+
+        <%= category._id ? "Update Category" : "Create Category" %>
+
+    </button>
+
+</form>

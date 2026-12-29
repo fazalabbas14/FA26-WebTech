@@ -6,6 +6,7 @@ const authController = require("../controllers/authController");
 
 const {
     requireAuth,
+    requireCustomer,
     requireGuest
 } = require("../middleware/authMiddleware");
 
@@ -27,7 +28,7 @@ router.post("/logout", requireAuth, authController.logout);
 
 
 // Customer account
-router.get("/account", requireAuth, authController.getAccount);
+router.get("/account", requireCustomer, authController.getAccount);
 
 
 module.exports = router;

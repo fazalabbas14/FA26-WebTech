@@ -1,0 +1,69 @@
+<div class="admin-page-heading">
+
+    <h1>Manage Categories</h1>
+
+    <a href="/admin/categories/new" class="admin-button">
+        + Add Category
+    </a>
+
+</div>
+
+<div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% categories.forEach(function(category) { %>
+
+                <tr>
+
+                    <td><%= category.name %></td>
+
+                    <td><%= category.slug %></td>
+
+                    <td><%= category.description %></td>
+
+                    <td>
+
+                        <a href="/admin/categories/<%= category._id %>/edit">
+                            Edit
+                        </a>
+
+                        <form
+                            action="/admin/categories/<%= category._id %>/delete"
+                            method="POST"
+                            class="inline-form"
+                        >
+
+                            <button
+                                type="submit"
+                                onclick="return confirm('Delete this category?')"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>

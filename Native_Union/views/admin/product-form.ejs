@@ -1,0 +1,148 @@
+<h1><%= product._id ? "Edit Product" : "Add New Product" %></h1>
+
+<form
+    action="<%= product._id
+        ? '/admin/products/' + product._id + '/update'
+        : '/admin/products' %>"
+    method="POST"
+    enctype="multipart/form-data"
+    class="admin-form"
+>
+
+    <label>Product Name</label>
+
+    <input
+        type="text"
+        name="name"
+        value="<%= product.name || '' %>"
+        required
+    >
+
+    <label>Product Slug</label>
+
+    <input
+        type="text"
+        name="slug"
+        value="<%= product.slug || '' %>"
+        placeholder="Leave blank to generate from product name"
+    >
+
+    <label>Category</label>
+
+    <select name="category" required>
+
+        <option value="">Select Category</option>
+
+        <% categories.forEach(function(category) { %>
+
+            <option
+                value="<%= category._id %>"
+                <%= String(product.category || '') === String(category._id)
+                    ? "selected"
+                    : "" %>
+            >
+
+                <%= category.name %>
+
+            </option>
+
+        <% }); %>
+
+    </select>
+
+    <label>Price (PKR)</label>
+
+    <input
+        type="number"
+        name="price"
+        min="0"
+        step="0.01"
+        value="<%= product.price ?? '' %>"
+        required
+    >
+
+    <label>Stock Quantity</label>
+
+    <input
+        type="number"
+        name="stock"
+        min="0"
+        step="1"
+        value="<%= product.stock ?? 0 %>"
+        required
+    >
+
+    <label>Short Summary</label>
+
+    <textarea name="summary"><%= product.summary || '' %></textarea>
+
+    <label>Product Description (one paragraph per line)</label>
+
+    <textarea name="description"><%= (product.description || []).join('\n') %></textarea>
+
+    <label>Design and Materials</label>
+
+    <textarea name="designMaterials"><%= product.designMaterials || '' %></textarea>
+
+    <label>Features (one feature per line)</label>
+
+    <textarea name="features"><%= (product.features || []).join('\n') %></textarea>
+
+    <label>Closing Description</label>
+
+    <textarea name="closingDescription"><%= product.closingDescription || '' %></textarea>
+
+    <label>Product Image</label>
+
+    <% if (product.image) { %>
+
+        <p>Current Image:</p>
+
+        <img
+            src="<%= product.image %>"
+            alt="Current Product"
+            width="130"
+        >
+
+    <% } %>
+
+    <input
+        type="file"
+        name="image"
+        accept=".jpg,.jpeg,.png,.webp"
+        <%= product._id ? '' : 'required' %>
+    >
+
+    <label class="admin-checkbox">
+
+        <input
+            type="checkbox"
+            name="isFeatured"
+            <%= product.isFeatured ? "checked" : "" %>
+        >
+
+        Featured Product
+
+    </label>
+
+    <label class="admin-checkbox">
+
+        <input
+            type="checkbox"
+            name="isActive"
+            <%= product._id === undefined || product.isActive
+                ? "checked"
+                : "" %>
+        >
+
+        Active Product
+
+    </label>
+
+    <button type="submit" class="admin-button">
+
+        <%= product._id ? "Update Product" : "Create Product" %>
+
+    </button>
+
+</form>

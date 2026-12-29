@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= pageTitle %> | Native Union Admin</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+<body class="admin-body">
+
+    <header class="admin-header">
+
+        <a href="/admin/dashboard" class="admin-logo">
+            Native Union | Admin
+        </a>
+
+        <% if (currentUser && currentUser.role === "admin") { %>
+
+            <form action="/logout" method="POST">
+
+                <button type="submit">
+                    Logout
+                </button>
+
+            </form>
+
+        <% } %>
+
+    </header>
+
+    <% if (currentUser && currentUser.role === "admin") { %>
+
+        <div class="admin-wrapper">
+
+            <aside class="admin-sidebar">
+
+                <a href="/admin/dashboard">Dashboard</a>
+
+                <a href="/admin/products">Products</a>
+
+                <a href="/admin/categories">Categories</a>
+
+                <a href="/admin/orders">Orders</a>
+
+                <a href="/admin/customers">Customers</a>
+
+                <a href="/">Visit Store</a>
+
+            </aside>
+
+            <main class="admin-content">
+
+                <%- body %>
+
+            </main>
+
+        </div>
+
+    <% } else { %>
+
+        <main class="admin-login-content">
+
+            <%- body %>
+
+        </main>
+
+    <% } %>
+
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<h1>Dashboard Overview</h1>
+
+<p>Welcome back, <%= currentUser.name %>.</p>
+
+<div class="admin-stats">
+
+    <div class="stat-card">
+        <h3>Total Products</h3>
+        <h2><%= productCount %></h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Categories</h3>
+        <h2><%= categoryCount %></h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Customers</h3>
+        <h2><%= customerCount %></h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Orders</h3>
+        <h2><%= orderCount %></h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Orders</h3>
+        <h2><%= pendingOrders %></h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Delivered Revenue</h3>
+        <h2>Rs. <%= revenue.toLocaleString("en-US") %></h2>
+    </div>
+
+</div>
+
+<h2>Recent Orders</h2>
+
+<div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% recentOrders.forEach(function(order) { %>
+
+                <tr>
+
+                    <td>
+                        <%= order.user ? order.user.name : "Unknown" %>
+                    </td>
+
+                    <td>
+                        Rs. <%= order.totalAmount.toLocaleString("en-US") %>
+                    </td>
+
+                    <td>
+                        <%= order.orderStatus %>
+                    </td>
+
+                    <td>
+                        <a href="/admin/orders/<%= order._id %>">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>

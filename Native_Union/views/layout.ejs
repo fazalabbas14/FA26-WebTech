@@ -37,15 +37,24 @@
         <i class="fa-regular fa-user"></i>
       </a>
 
-      <a href="/cart" class="cart-nav" aria-label="Shopping Cart">
 
-        <i class="fa-solid fa-bag-shopping"></i>
+      <% if (currentUser && currentUser.role==="admin" ) { %>
 
-        <span class="cart-count">
-          <%= cartCount %>
-        </span>
+        <a href="/admin/dashboard">
+          Admin Dashboard
+        </a>
 
-      </a>
+        <% } else{ %>
+          <a href="/cart" class="cart-nav" aria-label="Shopping Cart">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            <span class="cart-count">
+              <%= cartCount %>
+            </span>
+
+          </a>
+        <% } %>
     </div>
   </header>
 

@@ -1,0 +1,92 @@
+<div class="admin-page-heading">
+
+    <h1>Manage Products</h1>
+
+    <a href="/admin/products/new" class="admin-button">
+        + Add Product
+    </a>
+
+</div>
+
+<div class="admin-table-wrapper">
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% products.forEach(function(product) { %>
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            src="<%= product.image %>"
+                            alt="<%= product.name %>"
+                            width="65"
+                        >
+
+                    </td>
+
+                    <td><%= product.name %></td>
+
+                    <td>
+                        <%= product.category ? product.category.name : "Unassigned" %>
+                    </td>
+
+                    <td>
+                        Rs. <%= product.price.toLocaleString("en-US") %>
+                    </td>
+
+                    <td><%= product.stock %></td>
+
+                    <td>
+                        <%= product.isActive ? "Active" : "Hidden" %>
+                    </td>
+
+                    <td>
+
+                        <a href="/admin/products/<%= product._id %>/edit">
+                            Edit
+                        </a>
+
+                        <form
+                            action="/admin/products/<%= product._id %>/delete"
+                            method="POST"
+                            class="inline-form"
+                        >
+
+                            <button
+                                type="submit"
+                                onclick="return confirm('Hide this product?')"
+                            >
+                                Hide
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+            <% }); %>
+
+        </tbody>
+
+    </table>
+
+</div>

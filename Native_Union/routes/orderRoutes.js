@@ -4,19 +4,19 @@ const router = express.Router();
 
 const orderController = require("../controllers/orderController");
 
-const { requireAuth } = require("../middleware/authMiddleware");
+const { requireCustomer } = require("../middleware/authMiddleware");
 
 
 // Checkout
-router.get("/checkout", requireAuth, orderController.getCheckout);
+router.get("/checkout", requireCustomer, orderController.getCheckout);
 
-router.post("/checkout", requireAuth, orderController.placeOrder);
+router.post("/checkout", requireCustomer, orderController.placeOrder);
 
 
 // Customer orders
-router.get("/orders", requireAuth, orderController.getMyOrders);
+router.get("/orders", requireCustomer, orderController.getMyOrders);
 
-router.get("/orders/:id", requireAuth, orderController.getOrderDetails);
+router.get("/orders/:id", requireCustomer, orderController.getOrderDetails);
 
 
 module.exports = router;
