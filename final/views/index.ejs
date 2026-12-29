@@ -21,130 +21,44 @@
     <section class="product-section">
         <h3>Featured Products</h3>
 
-        <div class="products">
+        <% if (products.length===0) { %>
+            <p>No products available</p>
+            <% } else { %>
 
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/0003_PopLight_Pine3.jpg" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Portable Light</h4>
-                    <p class="price" data-price="3000">Rs. 3000</p>
-                </div>
+                <div class="products">
+                    <% products.forEach(product=> { %>
+                        <div class="product">
 
-                <div class="cart">+</div>
-            </article>
+                            <a href="/products/<%= product._id %>">
+                                <div class="p-img">
+                                    <img src="<%= product.image %>" alt="<%= product.name %>">
+                                </div>
+                            </a>
 
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/0002_DeskLaptopStand-2.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Desk Laptop stand wood</h4>
-                    <p class="price" data-price="4000">Rs. 4000</p>
-                </div>
+                            <div class="p-info">
+                                <h3>
+                                    <a href="/products/<%= product._id %>">
+                                        <%= product.name %>
+                                    </a>
+                                </h3>
 
-                <div class="cart">+</div>
-            </article>
+                                <p class="price">
+                                    Rs. <%= Number(product.price).toFixed(2) %>
+                                </p>
 
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/0001_PopPhone_BubbleGum_2.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>POP Phone BubbleGum</h4>
-                    <p class="price" data-price="3500">Rs. 3500</p>
-                </div>
+                                <p>
+                                    <%= product.stock> 0 ? "In Stock" : "Out of Stock" %>
+                                </p>
 
-                <div class="cart">+</div>
-            </article>
+                                <a href="/products/<%= product._id %>">View Product</a>
+                            </div>
 
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/PopPhone_Mirror_5.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>POP Phone Mirror</h4>
-                    <p class="price" data-price="3400">Rs. 3400</p>
+                        </div>
+                        <% }) %>
                 </div>
 
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/SlideCardWallet-Black_34_withphone_422ac799-873c-4744-98d2-31e4a9dfe703.webp"
-                        alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Slide Card Wallet | Magnetic</h4>
-                    <p class="price" data-price="2400">Rs. 2400</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/ReClassic_P10_3_4_Tan.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Classic Case for iphone 18</h4>
-                    <p class="price" data-price="1200">Rs. 1200</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/Active_P10_3_4_Navy.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Active Case for iPhone 18</h4>
-                    <p class="price" data-price="1000">Rs. 1000</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/NeoCase_P10_3_4_Black.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Neo Case for iPhone 18</h4>
-                    <p class="price" data-price="900">Rs. 900</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/ReClear_P10_3_4.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>(Re)Clear Case for iPhone 18</h4>
-                    <p class="price" data-price="900">Rs. 900</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-            <article class="product">
-                <div class="p-img">
-                    <img src="/images/FinditCardDuo_113.webp" alt="" />
-                </div>
-                <div class="p-info">
-                    <h4>Find It Card Duo</h4>
-                    <p class="price" data-price="1300">Rs. 1300</p>
-                </div>
-
-                <div class="cart">+</div>
-            </article>
-
-        </div>
+                <% } %>
+                
     </section>
 
     <section class="empty"></section>

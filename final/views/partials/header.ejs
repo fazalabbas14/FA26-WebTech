@@ -7,17 +7,15 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><%= typeof pageTitle !== "undefined" ? pageTitle : "Native Union" %></title>
+    <title>
+        <%= typeof pageTitle !=="undefined" ? pageTitle : "Native Union" %>
+    </title>
 
     <link rel="stylesheet" href="/css/style.css">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-    >
+        crossorigin="anonymous" referrerpolicy="no-referrer">
 
 </head>
 
@@ -69,6 +67,30 @@
 
             <i class="fa-solid fa-bag-shopping"></i>
 
+            <a href="/cart" class="cart">
+                Cart (<%= typeof cartCount !=="undefined" ? cartCount : 0 %>)
+            </a>
+
         </div>
 
     </header>
+
+    <% if (flash && flash.success.length) { %>
+        <div class="flash success">
+            <% flash.success.forEach(message=> { %>
+                <p>
+                    <%= message %>
+                </p>
+                <% }) %>
+        </div>
+        <% } %>
+
+            <% if (flash && flash.error.length) { %>
+                <div class="flash error">
+                    <% flash.error.forEach(message=> { %>
+                        <p>
+                            <%= message %>
+                        </p>
+                        <% }) %>
+                </div>
+                <% } %>
