@@ -4,6 +4,8 @@ const express = require("express");
 
 const path = require("path");
 
+const mongoose = require("mongoose");
+
 const routes = require("./routes");
 
 
@@ -43,8 +45,29 @@ app.use((err, req, res, next) => {
 });
 
 
-app.listen(PORT, () => {
+async function startServer() {
 
-    console.log(`Server running at http://localhost:${PORT}`);
+    try {
 
-});
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("Connected to MongoDB");
+
+
+        app.listen(PORT, () => {
+
+            console.log(`Server running at http://localhost:${PORT}`);
+
+        });
+
+    } catch (error) {
+
+        console.error("Failed to connect to MongoDB:", error.message);
+
+        process.exit(1);
+
+    }
+
+}
+
+startServer();
