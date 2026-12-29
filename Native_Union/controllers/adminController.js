@@ -221,7 +221,9 @@ exports.createProduct = async (req, res, next) => {
 
             isFeatured: req.body.isFeatured === "on",
 
-            isActive: req.body.isActive === "on"
+            isActive: req.body.isActive === undefined
+                ? true
+                : req.body.isActive === "on"
 
         });
 
